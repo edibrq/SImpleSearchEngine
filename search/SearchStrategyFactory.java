@@ -4,16 +4,34 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Factory class for creating SearchStrategy instances.
+ * Implements the Factory design pattern.
+ */
 public class SearchStrategyFactory {
-   private SearchStrategyFactory() { }
+    /** Constant for ALL search strategy */
+    public static final String STRATEGY_ALL = "ALL";
+    /** Constant for ANY search strategy */
+    public static final String STRATEGY_ANY = "ANY";
+    /** Constant for NONE search strategy */
+    public static final String STRATEGY_NONE = "NONE";
 
+    private SearchStrategyFactory() { }
+
+    /**
+     * Creates a SearchStrategy based on the strategy name.
+     * The name is case-insensitive.
+     *
+     * @param query The strategy name (ALL, ANY, or NONE)
+     * @return A SearchStrategy implementation, or empty strategy if unknown
+     */
     public static SearchStrategy buildStrategy(String query) {
-        switch (query) {
-            case "ALL":
+        switch (query.toUpperCase()) {
+            case STRATEGY_ALL:
                 return new AllSearchStrategy();
-            case "ANY":
+            case STRATEGY_ANY:
                 return new AnySearchStrategy();
-            case "NONE":
+            case STRATEGY_NONE:
                 return new NoneSearchStrategy();
             default:
                 return new SearchStrategy() {
